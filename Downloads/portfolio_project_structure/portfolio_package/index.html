@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJAS | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body>
+
+    <header class="animate-nav">
+        <div class="logo">WELCOME TO MY PORTFOLIO</div>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 spellcheck="false">
+                Hello, I'm <span class="glow-text">TEJAS</span> 👋
+            </h1>
+            <p class="typing-text">I build modern portfolio websites, task apps, and interactive frontend experience.</p>
+            <a href="#projects" class="btn animated-btn">Explore My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="about reveal-bottom">
+        <h2>About Me</h2>
+        <p>I am a CSE student passionate about web development. I enjoy building responsive and modern websites using HTML, CSS, and JavaScript. I have created projects like portfolios, To-Do apps, and UI clones, and I am always eager to learn new technologies and improve my frontend skills.</p>
+    </section>
+
+    <section id="skills" class="skills reveal-bottom">
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <span class="skill-badge">HTML</span>
+            <span class="skill-badge">CSS</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">Bootstrap</span>
+            <span class="skill-badge">Java</span>
+            <span class="skill-badge">Python</span>
+        </div>
+    </section>
+    <section id="projects" class="projects">
+        <h2 class="reveal-bottom">My Projects</h2>
+        <div class="project-filters reveal-bottom">
+            <label class="project-filter-label">
+                <input type="radio" name="project-filter" value="all" checked>
+                <span>All</span>
+            </label>
+            <label class="project-filter-label">
+                <input type="radio" name="project-filter" value="portfolio">
+                <span>Portfolio</span>
+            </label>
+            <label class="project-filter-label">
+                <input type="radio" name="project-filter" value="app">
+                <span>App</span>
+            </label>
+            <label class="project-filter-label">
+                <input type="radio" name="project-filter" value="clone">
+                <span>Clone</span>
+            </label>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal-card" data-category="portfolio">
+                <h3>Portfolio Website</h3>
+                <p>A personal website to showcase my skills and projects.</p>
+                <a href="#" class="project-link" data-project="portfolio">View Project →</a>
+            </div>
+            <div class="project-card reveal-card" data-category="app">
+                <h3>To-Do App</h3>
+                <p>A functional task manager application built with JavaScript.</p>
+                <a href="#" class="project-link" data-project="app">View Project →</a>
+            </div>
+            <div class="project-card reveal-card" data-category="clone">
+                <h3>Netflix Clone</h3>
+                <p>A front-end UI clone of the Netflix streaming platform.</p>
+                <a href="#" class="project-link" data-project="clone">View Project →</a>
+            </div>
+        </div>
+    </section>
+    <div id="project-modal" class="project-modal" aria-hidden="true">
+        <div class="project-modal-content">
+            <button type="button" class="modal-close" aria-label="Close project details">×</button>
+            <h3 id="modal-title">Project Details</h3>
+            <p id="modal-description"></p>
+            <div class="modal-actions">
+                <a id="modal-action" href="#" class="btn animated-btn">Open Section</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="netflix" class="netflix reveal-bottom">
+        <h2>Netflix</h2>
+        <div class="netflix-hero">
+            <div class="netflix-hero-copy">
+                <span class="badge">Netflix Clone</span>
+                <h3>Polished streaming UI with featured content and category cards.</h3>
+                <p>Preview a cinematic layout inspired by Netflix, complete with a hero banner, watch buttons, and popular show cards.</p>
+            </div>
+            <div class="netflix-hero-actions">
+                <button class="btn animated-btn">Play</button>
+                <button class="btn btn-secondary">More Info</button>
+            </div>
+        </div>
+        <div class="netflix-grid">
+            <article class="netflix-card">
+                <div class="card-image"></div>
+                <h4>Stranger Things</h4>
+                <p>A thrilling supernatural series set in the 1980s.</p>
+            </article>
+            <article class="netflix-card">
+                <div class="card-image"></div>
+                <h4>The Crown</h4>
+                <p>A dramatic retelling of the British royal family.</p>
+            </article>
+            <article class="netflix-card">
+                <div class="card-image"></div>
+                <h4>Money Heist</h4>
+                <p>An action-packed heist series with global stakes.</p>
+            </article>
+            <article class="netflix-card">
+                <div class="card-image"></div>
+                <h4>Black Mirror</h4>
+                <p>Dark speculative stories about technology and society.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="api" class="api reveal-bottom">
+        <h2>API Data Explorer</h2>
+        <p class="api-description">Fetch data from a public REST API and browse results with live search and refresh support.</p>
+        <div class="api-controls">
+            <input id="api-search" type="text" placeholder="Search by name, username, or city" aria-label="Search API results">
+            <button id="api-refresh" type="button" class="btn animated-btn">Refresh Data</button>
+        </div>
+        <div id="api-status" class="api-status">Loading data...</div>
+        <div id="api-cards" class="api-cards"></div>
+    </section>
+
+    <section id="todo" class="todo reveal-bottom">
+        <h2>Interactive To-Do App</h2>
+        <div class="todo-container">
+            <div class="todo-top">
+                <div>
+                    <p class="todo-lead">Add tasks, complete them, and clear finished items with one tap.</p>
+                </div>
+            </div>
+            <form id="todo-form" class="todo-form">
+                <input id="task-input" type="text" placeholder="What do you want to accomplish today?" maxlength="80" required>
+                <button type="submit" class="btn animated-btn">Add Task</button>
+            </form>
+            <div class="todo-filters">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="active">Active</button>
+                <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <ul id="task-list" class="task-list"></ul>
+            <div class="todo-footer">
+                <span id="remaining-count">0 tasks left</span>
+                <button id="clear-completed" type="button" class="btn clear-btn">Clear Completed</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact reveal-bottom">
+        <h2>Contact Me</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn animated-btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2026 TEJAS | All Rights Reserved</p>
+        <p class="deployment-note">Ready for GitHub Pages deployment.</p>
+    </footer>
+
+    <script>
+        // Smooth entry config
+        ScrollReveal({ 
+            reset: false,
+            distance: '60px',
+            duration: 1000,
+            delay: 200 
+        });
+
+        // Apply animations to sections
+        ScrollReveal().reveal('.reveal-bottom', { delay: 100, origin: 'bottom', distance: '30px', duration: 900 });
+        ScrollReveal().reveal('.reveal-fade', { delay: 120, distance: '0px', opacity: 0, duration: 1100 });
+        ScrollReveal().reveal('.project-card', { delay: 120, origin: 'bottom', distance: '35px', interval: 120, scale: 0.98 });
+        ScrollReveal().reveal('.netflix-card', { delay: 140, origin: 'bottom', distance: '35px', interval: 130, scale: 0.98 });
+        ScrollReveal().reveal('.todo-container', { delay: 150, origin: 'bottom', distance: '40px', duration: 1000 });
+        ScrollReveal().reveal('.contact-form', { delay: 160, origin: 'bottom', distance: '40px', duration: 1000 });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
